@@ -1,0 +1,356 @@
+/* style.css */
+
+/* ====== Modal + Card ====== */
+.rtl-card {
+    width: min(950px, 92vw);
+    border-radius: 16px;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    background: #fff;
+    padding: 14px;
+    box-shadow: 0 12px 34px rgba(0, 0, 0, .18);
+    font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto;
+}
+
+@media (prefers-color-scheme: dark) {
+    .rtl-card {
+        background: #0b1220;
+        color: #e5e7eb;
+        border-color: rgba(255, 255, 255, 0.12);
+    }
+}
+
+.rtl-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.rtl-logo {
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    font-weight: 800;
+    background: linear-gradient(135deg, #ffb347, #ff6a33 60%, #ff4500);
+    box-shadow: 0 4px 10px rgba(255, 106, 51, .35);
+}
+
+.rtl-title {
+    line-height: 1.1;
+}
+
+.rtl-h1 {
+    font-weight: 800;
+    font-size: 18px;
+    color: #111827;
+}
+
+@media (prefers-color-scheme: dark) {
+    .rtl-h1 {
+        color: #e5e7eb;
+    }
+}
+
+.rtl-sub {
+    font-size: 12px;
+    color: #6b7280;
+}
+
+@media (prefers-color-scheme: dark) {
+    .rtl-sub {
+        color: #a1a1aa;
+    }
+}
+
+.rtl-select {
+    margin-left: auto;
+    padding: 6px 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    background: #fff;
+}
+
+@media (prefers-color-scheme: dark) {
+    .rtl-select {
+        background: #111827;
+        color: #e5e7eb;
+        border-color: rgba(255, 255, 255, .18);
+    }
+}
+
+.rtl-close {
+    margin-left: 8px;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    border: 1px solid rgba(0, 0, 0, .12);
+    background: #fff;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+@media (prefers-color-scheme: dark) {
+    .rtl-close {
+        background: #111827;
+        color: #e5e7eb;
+        border-color: rgba(255, 255, 255, .18);
+    }
+}
+
+/* Progress */
+.rtl-progress {
+    position: relative;
+    height: 8px;
+    background: rgba(0, 0, 0, .06);
+    border-radius: 999px;
+    margin: 10px 0 6px;
+    overflow: hidden;
+}
+
+@media (prefers-color-scheme: dark) {
+    .rtl-progress {
+        background: rgba(255, 255, 255, .12);
+    }
+}
+
+.rtl-progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #ffb347, #ff6a33, #ff4500);
+    transition: width .2s ease;
+}
+
+.rtl-eta {
+    display: inline-block;
+    font-size: 11px;
+    color: #6b7280;
+    margin-top: 6px;
+}
+
+@media (prefers-color-scheme: dark) {
+    .rtl-eta {
+        color: #a1a1aa;
+    }
+}
+
+.rtl-post-title {
+    font-weight: 700;
+    margin-top: 6px;
+}
+
+.rtl-post-sub {
+    font-size: 12px;
+    color: #6b7280;
+}
+
+@media (prefers-color-scheme: dark) {
+    .rtl-post-sub {
+        color: #a1a1aa;
+    }
+}
+
+.rtl-content {
+    white-space: pre-wrap;
+    margin-top: 8px;
+    font-size: 14px;
+    line-height: 1.45;
+}
+
+.rtl-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 10px;
+    font-size: 12px;
+    color: #6b7280;
+}
+
+@media (prefers-color-scheme: dark) {
+    .rtl-footer {
+        color: #a1a1aa;
+    }
+}
+
+.rtl-btn {
+    border: 1px solid rgba(0, 0, 0, .12);
+    background: #fff;
+    border-radius: 10px;
+    padding: 4px 10px;
+    cursor: pointer;
+}
+
+@media (prefers-color-scheme: dark) {
+    .rtl-btn {
+        background: #111827;
+        color: #e5e7eb;
+        border-color: rgba(255, 255, 255, .18);
+    }
+}
+
+.rtl-error {
+    color: #b91c1c;
+    font-size: 13px;
+}
+
+/* Modal shell */
+#rtl-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    display: none;
+}
+
+#rtl-overlay.open {
+    display: block;
+}
+
+.rtl-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, .45);
+}
+
+.rtl-modal {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: start center;
+    padding: 40px 16px 24px;
+    overflow: auto;
+}
+
+.rtl-no-scroll {
+    overflow: hidden !important;
+}
+
+/* ====== TL;DR button placed left of the kebab ====== */
+.rtl-mini-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 9px;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    border-radius: 999px;
+    background: #fff;
+    font: 600 12px/1 ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto;
+    cursor: pointer;
+    transition: transform .05s ease, box-shadow .2s ease, background .2s ease;
+    vertical-align: middle;
+}
+
+.rtl-mini-btn:hover {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .08);
+}
+
+.rtl-mini-btn:active {
+    transform: translateY(1px);
+}
+
+/* specifically for kebab placement */
+.rtl-mini-btn--kebab {
+    margin-left: 6px;
+    margin-right: 8px;
+}
+
+@media (prefers-color-scheme: dark) {
+    .rtl-mini-btn {
+        background: #111827;
+        color: #e5e7eb;
+        border-color: rgba(255, 255, 255, 0.18);
+    }
+}
+
+/* ===================== Manual theme overrides (Toggle) ===================== */
+#rtl-overlay.rtl-dark .rtl-card {
+    background: #0b1220;
+    color: #e5e7eb;
+    border-color: rgba(255, 255, 255, .12);
+}
+
+#rtl-overlay.rtl-dark .rtl-h1 {
+    color: #e5e7eb;
+}
+
+#rtl-overlay.rtl-dark .rtl-sub,
+#rtl-overlay.rtl-dark .rtl-eta,
+#rtl-overlay.rtl-dark .rtl-post-sub,
+#rtl-overlay.rtl-dark .rtl-footer {
+    color: #a1a1aa;
+}
+
+#rtl-overlay.rtl-dark .rtl-select,
+#rtl-overlay.rtl-dark .rtl-close,
+#rtl-overlay.rtl-dark .rtl-btn,
+#rtl-overlay.rtl-dark .rtl-mini-btn {
+    background: #111827;
+    color: #e5e7eb;
+    border-color: rgba(255, 255, 255, .18);
+}
+
+#rtl-overlay.rtl-dark .rtl-progress {
+    background: rgba(255, 255, 255, .12);
+}
+
+#rtl-overlay.rtl-light .rtl-card {
+    background: #fff;
+    color: #111827;
+    border-color: rgba(0, 0, 0, .08);
+}
+
+#rtl-overlay.rtl-light .rtl-h1 {
+    color: #111827;
+}
+
+#rtl-overlay.rtl-light .rtl-sub,
+#rtl-overlay.rtl-light .rtl-eta,
+#rtl-overlay.rtl-light .rtl-post-sub,
+#rtl-overlay.rtl-light .rtl-footer {
+    color: #6b7280;
+}
+
+#rtl-overlay.rtl-light .rtl-select,
+#rtl-overlay.rtl-light .rtl-close,
+#rtl-overlay.rtl-light .rtl-btn,
+#rtl-overlay.rtl-light .rtl-mini-btn {
+    background: #fff;
+    color: #111827;
+    border-color: rgba(0, 0, 0, .12);
+}
+
+#rtl-overlay.rtl-light .rtl-progress {
+    background: rgba(0, 0, 0, .06);
+}
+
+/* ----- Theme pill next to title (icon + inverted look) ----- */
+.rtl-theme-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 9999px;
+    padding: 6px 12px;
+    font-weight: 600;
+    border: 1px solid rgba(0, 0, 0, .12);
+}
+
+.rtl-theme-btn svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* Invert styling vs current theme */
+#rtl-overlay.rtl-dark .rtl-theme-btn,
+.rtl-theme-btn.rtl-theme-btn--dark {
+    background: #fff;
+    color: #111827;
+    border-color: rgba(0, 0, 0, .12);
+}
+
+#rtl-overlay.rtl-light .rtl-theme-btn,
+.rtl-theme-btn.rtl-theme-btn--light {
+    background: #111827;
+    color: #e5e7eb;
+    border-color: rgba(255, 255, 255, .18);
+}

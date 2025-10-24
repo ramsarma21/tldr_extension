@@ -1,0 +1,51 @@
+{
+    "manifest_version": 3,
+    "name": "Reddit TL;DR",
+    "version": "1.0.0",
+    "description": "Auto-summarize Reddit threads with TL;DR + sentiment.",
+    "icons": {
+        "16": "icons/icon16.png",
+        "48": "icons/icon48.png",
+        "128": "icons/icon128.png"
+    },
+    "action": {
+        "default_title": "Reddit TL;DR",
+        "default_popup": "popup.html",
+        "default_icon": {
+            "16": "icons/icon16.png",
+            "48": "icons/icon48.png",
+            "128": "icons/icon128.png"
+        }
+    },
+    "permissions": [
+        "storage",
+        "activeTab",
+        "scripting"
+    ],
+    "host_permissions": [
+        "*://www.reddit.com/*",
+        "*://old.reddit.com/*",
+        "*://np.reddit.com/*",
+        "*://new.reddit.com/*",
+        "*://amp.reddit.com/*",
+        "*://redd.it/*",
+        "http://127.0.0.1:5057/*",
+        "http://localhost:5057/*",
+        "https://YOUR_DEPLOYED_DOMAIN/*"
+    ],
+    "content_scripts": [
+        {
+            "matches": [
+                "*://*.reddit.com/*/comments/*",
+                "*://redd.it/*"
+            ],
+            "js": [
+                "content.js"
+            ],
+            "css": [
+                "style.css"
+            ],
+            "run_at": "document_idle"
+        }
+    ]
+}
